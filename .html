@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <title>GitHub API Simple</title>
+</head>
+<body>
+ <h2>GitHub API Simple Example</h2>
+ <pre id="output"></pre>
+ <script>
+ const TOKEN = "your-personal-access-token"; // put your token here
+ const USERNAME = "your-username"; // your GitHub username
+ // Create a repository
+ function createRepo() {
+ fetch("https://api.github.com/user/repos", {
+ method: "POST",
+ headers: {
+ "Authorization": "token " + TOKEN,
+ "Accept": "application/vnd.github.v3+json",
+ "Content-Type": "application/x-www-form-urlencoded"
+},
+ body: name=simple-repo-2&description=Created with plain JS&private=false
+ })
+ .then(res => res.text()) // no JSON
+ .then(text => {
+ document.getElementById("output").textContent = "Created Repo:\n" + text;
+ });
+ }
+ // Get repository info
+ function getRepoInfo() {
+ fetch(https://api.github.com/repos/${USERNAME}/simple-repo-2, {
+ headers: { "Authorization": "token " + TOKEN }
+ })
+ .then(res => res.text()) // no JSO
+ .then(text => {
+ document.getElementById("output").textContent = "Repo Info:\n" + text;
+ });
+ }
+ // Run them one after another
+ createRepo();
+ setTimeout(getRepoInfo, 3000); // wait 3 sec before fetching info
+ </script>
+</body>
+</html>
